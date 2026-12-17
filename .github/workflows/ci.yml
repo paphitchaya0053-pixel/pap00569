@@ -1,0 +1,42 @@
+name: CI (Backend & Mobile)
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  backend-ci:
+    name: Backend Typecheck, Build & Security Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: package-lock.json
+      - run: npm ci --workspace=apps/backend --include-workspace-root
+      - run: npm --workspace=apps/backend run typecheck
+      - run: npm --workspace=apps/backend run build
+      - run: npm --workspace=apps/backend test
+
+  mobile-ci:
+    name: Mobile Typecheck & Expo Doctor
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: package-lock.json
+      - run: npm ci --workspace=apps/mobile --include-workspace-root --legacy-peer-deps
+      - run: npm --workspace=apps/mobile run typecheck
+      - name: Run Expo Doctor
+        working-directory: apps/mobile
+        run: npx expo-doctor

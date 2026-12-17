@@ -1,0 +1,21 @@
+{
+  "name": "secure-ecommerce-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/backend",
+    "apps/mobile"
+  ],
+  "scripts": {
+    "dev:backend": "npm --workspace=apps/backend run dev",
+    "build:backend": "npm --workspace=apps/backend run build",
+    "typecheck:backend": "npm --workspace=apps/backend run typecheck",
+    "test:backend": "npm --workspace=apps/backend test",
+    "dev:mobile": "npm --workspace=apps/mobile run start",
+    "typecheck:mobile": "npm --workspace=apps/mobile run typecheck",
+    "typecheck": "npm run typecheck:backend && npm run typecheck:mobile"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

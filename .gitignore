@@ -1,0 +1,56 @@
+# Environment variables & secrets (NEVER commit real secrets)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+web-build/
+*.tsbuildinfo
+
+# Expo & React Native
+.expo/
+.expo-shared/
+ios/
+android/
+.metro-health-check*
+
+# Signing keys, certificates & mobile binaries
+*.jks
+*.keystore
+*.p12
+*.p8
+*.cer
+*.pem
+*.key
+*.mobileprovision
+*.apk
+*.aab
+*.ipa
+GoogleService-Info.plist
+google-services.json
+
+# Logs & temporary files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+tmp/
+temp/
+coverage/
+
+# IDE & OS
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
